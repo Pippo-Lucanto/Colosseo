@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #E8C07D;
+  /* Sharper, modern gold */
+  --primary-dark: #C49A50;
+  --background: #0F0F0F;
+  /* Deep Graphite */
+  --foreground: #FFFFFF;
+  --secondary: #1A1A1A;
+  --accent: #E8C07D;
+  --text-muted: #A0A0A0;
+
+  --header-height: 70px;
+  --transition-fast: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-text-muted: var(--text-muted);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: var(--font-playfair), serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+body,
+.font-sans {
+  font-family: var(--font-montserrat), sans-serif;
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Modern Utilities */
+.glass {
+  background: rgba(15, 15, 15, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.section-padding {
+  padding: 200px 64px;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 80px 16px;
+  }
+}
+
+.btn-modern {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 32px;
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: var(--transition-fast);
+  cursor: pointer;
+}
+
+.btn-modern:hover {
+  background: var(--primary);
+  color: var(--background);
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  color: transparent;
+}
+
+.heading-xl {
+  font-size: clamp(3.5rem, 15vw, 10rem);
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+.heading-lg {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.heading-md {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.mask-image {
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
